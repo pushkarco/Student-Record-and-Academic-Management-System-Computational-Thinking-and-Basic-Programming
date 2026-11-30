@@ -4,34 +4,42 @@
 ```text
 BEGIN
   INPUT roll_number, name, department, semester
-  IF any required text field is empty OR semester < 1 THEN
+  WHILE any required text field is empty
       DISPLAY validation message
-      RETURN
-  END IF
+      INPUT the invalid field again
+  END WHILE
+  WHILE semester is not a whole number greater than or equal to 1
+      DISPLAY validation message
+      INPUT semester again
+  END WHILE
+  INPUT number_of_subjects
+  WHILE number_of_subjects is not a whole number greater than or equal to 1
+      DISPLAY validation message
+      INPUT number_of_subjects again
+  END WHILE
+  FOR each subject from 1 to number_of_subjects
+      INPUT subject_name
+      WHILE subject_name is empty OR already entered
+          DISPLAY validation message
+          INPUT subject_name again
+      END WHILE
+      INPUT marks
+      WHILE marks is not numeric OR marks < 0 OR marks > 100
+          DISPLAY validation message
+          INPUT marks again
+      END WHILE
+      STORE subject_name and marks for this student
+  END FOR
+  INPUT attendance_percentage
+  WHILE attendance_percentage is not numeric OR attendance_percentage < 0 OR attendance_percentage > 100
+      DISPLAY validation message
+      INPUT attendance_percentage again
+  END WHILE
   IF roll_number already exists THEN
       DISPLAY duplicate roll number message
       RETURN
   END IF
-  INPUT number_of_subjects
-  IF number_of_subjects < 1 THEN DISPLAY error and RETURN
-  FOR each subject from 1 to number_of_subjects
-      INPUT subject_name
-      WHILE subject_name is empty OR already entered
-          DISPLAY duplicate or empty subject message
-          INPUT subject_name again
-      END WHILE
-      INPUT marks
-      WHILE marks < 0 OR marks > 100
-          DISPLAY invalid marks message
-          INPUT marks again
-      END WHILE
-  END FOR
-  INPUT attendance_percentage
-  WHILE attendance_percentage < 0 OR attendance_percentage > 100
-      DISPLAY invalid attendance message
-      INPUT attendance_percentage again
-  END WHILE
-  STORE student information, subject names and marks in records list
+  STORE the complete student record in records list
   DISPLAY success message
 END
 ```
