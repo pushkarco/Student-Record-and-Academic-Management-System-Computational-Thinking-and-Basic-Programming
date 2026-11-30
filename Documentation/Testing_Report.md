@@ -44,8 +44,4 @@ Executed from the project root using:
 python -m unittest discover -s Tests -v
 ```
 
-**Verified result: 20 tests passed, 0 failures, 0 errors.** The tests cover calculation boundaries, record validation, duplicate roll numbers, search, display, menu operations, grade calculation and the standalone basic Python examples.
-
-## Manual Screenshot Evidence
-
-Capture screenshots of the running application on the submission computer and save them in the `Screenshots/` folder. The screenshot guide lists the recommended evidence. Automated tests do not replace the screenshots requested by the assignment.
+**Verified result: 23 tests passed, 0 failures, 0 errors.** The tests cover calculation boundaries, record validation, duplicate roll numbers, search, display, menu operations, input/output, invalid numeric inputs, grade calculation and the standalone basic Python examples.
