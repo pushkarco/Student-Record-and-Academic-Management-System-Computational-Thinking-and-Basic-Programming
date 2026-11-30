@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "Source_Code"))
 
 from student_record_system import (
     add_student, calculate_average, calculate_grade, display_students,
-    format_student, run_application, search_student,
+    run_application, search_student,
 )
 from basic_python_programs import (
     conditional_example, input_and_output, loop_example, variables_and_data_types
