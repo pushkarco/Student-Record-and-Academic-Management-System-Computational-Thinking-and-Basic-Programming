@@ -5,24 +5,28 @@ The flowcharts below are written in Mermaid and can be viewed in GitHub's Markdo
 ## 1. Add Student
 ```mermaid
 flowchart TD
- A([Start]) --> B[/Enter student details/]
- B --> C{Required fields valid?}
- C -- No --> D[Display validation message]
+ A([Start]) --> B[/Enter roll number, name, department and semester/]
+ B --> C{Required details valid?}
+ C -- No --> D[Display validation message and re-enter invalid value]
  D --> B
- C -- Yes --> E{Roll number exists?}
- E -- Yes --> F[Display duplicate message]
- F --> Z([End])
- E -- No --> G[/Enter subject count and marks/]
- G --> G1[/Enter subject name and mark/]
- G1 --> H{Unique subject and mark within 0–100?}
- H -- No --> I[Ask for subject name and mark again]
- I --> G1
- H -- Yes --> J[/Enter attendance percentage/]
- J --> K{Attendance within 0–100?}
- K -- No --> J
- K -- Yes --> L[Add student to records]
- L --> M[Display success message]
- M --> Z
+ C -- Yes --> E[/Enter number of subjects/]
+ E --> F{Subject count at least 1?}
+ F -- No --> E
+ F -- Yes --> G[/Enter next subject name and marks/]
+ G --> H{Subject name unique and marks from 0 to 100?}
+ H -- No --> I[Display validation message and re-enter subject details]
+ I --> G
+ H -- Yes --> J{More subjects to enter?}
+ J -- Yes --> G
+ J -- No --> K[/Enter attendance percentage/]
+ K --> L{Attendance from 0 to 100?}
+ L -- No --> K
+ L -- Yes --> M{Roll number already exists?}
+ M -- Yes --> N[Display duplicate roll number message]
+ M -- No --> O[Add student record to list]
+ O --> P[Display success message]
+ N --> Q([End])
+ P --> Q
 ```
 
 ## 2. Search Student
@@ -41,24 +45,27 @@ flowchart TD
 ```mermaid
 flowchart TD
  A([Start]) --> B[/Input average mark/]
- B --> C{Average >= 90?}
- C -- Yes --> D[Grade A+]
- C -- No --> E{Average >= 80?}
- E -- Yes --> F[Grade A]
- E -- No --> G{Average >= 70?}
- G -- Yes --> H[Grade B]
- G -- No --> I{Average >= 60?}
- I -- Yes --> J[Grade C]
- I -- No --> K{Average >= 50?}
- K -- Yes --> L[Grade D]
- K -- No --> M[Grade F]
- D --> N[Display grade]
- F --> N
- H --> N
- J --> N
- L --> N
- M --> N
- N --> O([End])
+ B --> C{Average between 0 and 100?}
+ C -- No --> D[Display invalid average message]
+ D --> O([End])
+ C -- Yes --> E{Average >= 90?}
+ E -- Yes --> F[Grade A+]
+ E -- No --> G{Average >= 80?}
+ G -- Yes --> H[Grade A]
+ G -- No --> I{Average >= 70?}
+ I -- Yes --> J[Grade B]
+ I -- No --> K{Average >= 60?}
+ K -- Yes --> L[Grade C]
+ K -- No --> M{Average >= 50?}
+ M -- Yes --> N[Grade D]
+ M -- No --> P[Grade F]
+ F --> Q[Display grade]
+ H --> Q
+ J --> Q
+ L --> Q
+ N --> Q
+ P --> Q
+ Q --> O
 ```
 
 ## 4. Display Menu
@@ -92,14 +99,16 @@ flowchart TD
 ## 6. Calculate Average
 ```mermaid
 flowchart TD
- A([Start]) --> B[Set total = 0]
- B --> C[Add each mark to total]
- C --> D[Count number of marks]
- D --> E{Count greater than 0?}
- E -- No --> F[Display error]
- E -- Yes --> G[Average = total / count]
- F --> H([End])
- G --> H
+ A([Start]) --> B[Set total = 0 and count = 0]
+ B --> C{More marks to process?}
+ C -- Yes --> D[Add next mark to total]
+ D --> E[Increase count by 1]
+ E --> C
+ C -- No --> F{Count greater than 0?}
+ F -- No --> G[Display no marks error]
+ F -- Yes --> H[Average = total / count]
+ G --> I([End])
+ H --> I
 ```
 
 ## 7. Display Student Records
@@ -107,7 +116,7 @@ flowchart TD
 flowchart TD
  A([Start]) --> B{Records list empty?}
  B -- Yes --> C[Display no records message]
- B -- No --> D[Read each student record]
+ B -- No --> D[Read next student record]
  D --> E[Calculate average and grade]
  E --> F[Display student details]
  F --> G{More records?}
