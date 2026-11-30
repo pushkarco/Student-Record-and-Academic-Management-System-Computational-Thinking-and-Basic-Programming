@@ -79,14 +79,16 @@ END
 BEGIN
   INPUT average
   IF average < 0 OR average > 100 THEN
-      DISPLAY invalid average
-  ELSE IF average >= 90 THEN grade = "A+"
-  ELSE IF average >= 80 THEN grade = "A"
-  ELSE IF average >= 70 THEN grade = "B"
-  ELSE IF average >= 60 THEN grade = "C"
-  ELSE IF average >= 50 THEN grade = "D"
-  ELSE grade = "F"
-  DISPLAY grade
+      DISPLAY invalid average message
+  ELSE
+      IF average >= 90 THEN grade = "A+"
+      ELSE IF average >= 80 THEN grade = "A"
+      ELSE IF average >= 70 THEN grade = "B"
+      ELSE IF average >= 60 THEN grade = "C"
+      ELSE IF average >= 50 THEN grade = "D"
+      ELSE grade = "F"
+      DISPLAY grade
+  END IF
 END
 ```
 
