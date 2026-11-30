@@ -9,7 +9,9 @@ from student_record_system import (
     add_student, calculate_average, calculate_grade, display_students,
     format_student, run_application, search_student,
 )
-from basic_python_programs import conditional_example, loop_example, variables_and_data_types
+from basic_python_programs import (
+    conditional_example, input_and_output, loop_example, variables_and_data_types
+)
 
 
 class StudentRecordSystemTests(unittest.TestCase):
@@ -124,6 +126,33 @@ class StudentRecordSystemTests(unittest.TestCase):
         self.assertTrue(any("Meera" in line and "Maths: 88.00" in line for line in messages))
         self.assertTrue(any("Average Marks: 90.00" in line for line in messages))
         self.assertTrue(any("Grade: A+" in line for line in messages))
+
+    def test_display_empty_records(self):
+        messages = []
+        choices = iter(["2", "5"])
+        run_application([], input_fn=lambda prompt: next(choices), output_fn=messages.append)
+        self.assertTrue(any("No student records available" in line for line in messages))
+
+    def test_input_output_example(self):
+        messages = []
+        result = input_and_output(input_fn=lambda prompt: "  Meera  ", output_fn=messages.append)
+        self.assertEqual(result, "Meera")
+        self.assertEqual(messages, ["Welcome, Meera!"])
+
+    def test_invalid_numeric_inputs_are_reprompted(self):
+        inputs = iter([
+            "1", "105", "Riya", "AIDS", "abc", "1", "0", "1",
+            "Maths", "not-a-number", "101", "75", "nan", "88", "5"
+        ])
+        messages = []
+        records = []
+        run_application(records, input_fn=lambda prompt: next(inputs), output_fn=messages.append)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]["marks"], [75.0])
+        self.assertEqual(records[0]["attendance"], 88.0)
+        self.assertTrue(any("whole number" in line for line in messages))
+        self.assertTrue(any("Invalid input. Please enter a number." in line for line in messages))
+        self.assertTrue(any("between 0 and 100" in line for line in messages))
 
     def test_menu_exit(self):
         choices = iter(["5"])
