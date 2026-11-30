@@ -43,9 +43,6 @@ python -m unittest discover -s Tests -v
 ## Documentation
 See `Documentation/` for the problem statement, requirement analysis, functional and non-functional requirements, algorithms, flowcharts, pseudocode, testing report, project documentation, assignment coverage and unit reflection.
 
-## Screenshots
-Run the program on your own computer and save screenshots in `Screenshots/`. Follow `Screenshots/SCREENSHOT_GUIDE.md`. Do not submit fabricated evidence.
-
 ## Grade scale assumption
 The assignment does not specify grade boundaries. This prototype uses A+ (90–100), A (80–89.99), B (70–79.99), C (60–69.99), D (50–59.99) and F (below 50). Confirm the grade scale with your trainer if your institution uses a different scale.
 
